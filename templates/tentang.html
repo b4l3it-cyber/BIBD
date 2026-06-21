@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang BIBD</title>
+
+<style>
+   *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background-image:url("/static/images/logo-bibd.jpeg");
+    background-size:cover;
+    background-position:center top;
+    background-attachment:fixed;
+}
+
+/* Header */
+header{
+    background:linear-gradient(135deg,#ffff03,#13c300);
+    color:rgb(255, 138, 4);
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* Navbar */
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 40px;
+
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+/* Logo */
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#508a1e;
+    letter-spacing:2px;
+}
+
+/* Menu */
+.nav-links{
+    display:flex;
+    gap:15px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+
+    padding:10px 20px;
+
+    border-radius:50px;
+
+    transition:all .3s ease;
+}
+
+/* Hover */
+.nav-links a:hover{
+    background:#508a1e;
+    color:white;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(80,138,30,.4);
+}
+
+/* Active Page */
+.nav-links a.active{
+    background:linear-gradient(
+        135deg,
+        #508a1e,
+        #7dbb2c
+    );
+
+    color:white;
+
+    box-shadow:0 5px 15px rgba(80,138,30,.4);
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin:0 20px;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#000000;
+}
+
+/* Container */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:50px;
+
+    background:rgba(255,255,255,0.2);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    border-radius:20px;
+
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* Card */
+.card{
+    background:rgb(0, 247, 255);
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card h2{
+    color:#000000;
+    margin-bottom:15px;
+}
+
+/* Visi Misi */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.box{
+    background:rgb(0, 234, 255);
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:.3s;
+}
+
+.box:hover{
+    transform:translateY(-5px);
+}
+
+.box h3{
+    color:#000000;
+    margin-bottom:15px;
+}
+
+/* Footer */
+footer{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tentang BIBD</h1>
+    <p>Badan Intelijen Bidang Dakwah</p>
+</header>
+
+<nav class="navbar">
+    <div class="logo">
+        BIBD
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">🏠 Home</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Profil BIBD</h2>
+
+        <p>
+            Badan Intelijen Bidang Dakwah (BIBD) merupakan sebuah tim yang
+            berfokus pada pengembangan informasi, media digital, strategi,
+            dan teknologi untuk mendukung kegiatan dakwah secara modern
+            dan efektif.
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <div class="box">
+            <h3>🎯 Visi</h3>
+
+            <p>
+                Menjadi tim yang profesional dan inovatif dalam
+                pengelolaan informasi serta teknologi dakwah.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>🚀 Misi</h3>
+
+            <ul>
+                <li>Mengembangkan sistem informasi modern.</li>
+                <li>Menyebarkan informasi yang bermanfaat.</li>
+                <li>Mendukung dakwah berbasis teknologi.</li>
+                <li>Membangun kolaborasi yang positif.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 BIBD - All Rights Reserved</p>
+</footer>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kontak BIBD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    .wa-float{
+    position:fixed;
+
+    width:65px;
+    height:65px;
+
+    bottom:25px;
+    right:25px;
+
+    background:#25D366;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+
+    z-index:9999;
+
+    transition:.3s;
+}
+
+.wa-float:hover{
+    transform:scale(1.1);
+}
+
+.wa-float img{
+    width:38px;
+    height:38px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+   background-image:url("/static/images/logo-bibd.jpeg");
+    background-size:contain;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#508a1e,#7dbb2c);
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.header h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:18px;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 40px;
+
+    background:white;
+
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#508a1e;
+}
+
+.nav-links{
+    display:flex;
+    gap:15px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    padding:10px 20px;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    background:#508a1e;
+    color:white;
+}
+
+.active{
+    background:#508a1e;
+    color:white !important;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1200px;
+    margin:50px auto;
+    padding:30px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    border-radius:25px;
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.15);
+}
+
+.contact-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* FORM */
+
+.contact-form{
+    background:rgba(255,255,255,0.85);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.contact-form h2{
+    margin-bottom:20px;
+    color:#508a1e;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    border-color:#508a1e;
+}
+
+textarea{
+    resize:none;
+    height:150px;
+}
+
+.btn{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+
+    background:linear-gradient(
+        135deg,
+        #508a1e,
+        #7dbb2c
+    );
+
+    color:white;
+    font-size:16px;
+    font-weight:600;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* INFO */
+
+.contact-info{
+    background:rgba(80,138,30,0.85);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:20px;
+}
+
+.contact-info h2{
+    margin-bottom:25px;
+}
+
+.info-item{
+    margin-bottom:25px;
+}
+
+.info-item h4{
+    margin-bottom:8px;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    background:#1e3a8a;
+    color:white;
+    padding:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.contact-box{
+    grid-template-columns:1fr;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+}
+
+</style>
+</head>
+<body>
+    
+
+<nav class="navbar">
+
+    <div class="logo">
+        BIBD
+    </div>
+
+    <div class="nav-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('tentang') }}">Tentang</a>
+        <a href="{{ url_for('kontak') }}" class="active">Kontak</a>
+    </div>
+
+</nav>
+
+<section class="header">
+
+    <h1>Hubungi Kami</h1>
+
+    <p>
+        Kami siap menerima pertanyaan, masukan,
+        maupun kerja sama yang bermanfaat.
+    </p>
+
+</section>
+
+<div class="container">
+
+    <div class="contact-box">
+
+        <!-- FORM -->
+
+        <div class="contact-form">
+
+            <h2>Kirim Pesan</h2>
+
+            <form method="POST">
+
+                <div class="input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="nama" placeholder="Masukkan nama" required>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                   <input type="email" name="email" placeholder="Masukkan email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Subjek</label>
+                   <input type="text" name="subjek" placeholder="Masukkan subjek" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Pesan</label>
+                    <textarea name="pesan" placeholder="Tulis pesan Anda..." required></textarea>
+                </div>
+
+                <button class="btn">
+                    Kirim Pesan
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- INFO -->
+
+        <div class="contact-info">
+
+            <h2>Informasi Kontak</h2>
+
+            <div class="info-item">
+                <h4>📍 Alamat</h4>
+                <p>
+                    Jl. Pantai labu, Kec.BERINGIN, Kab DELI SERDANG, Sumatera utara
+                </p>
+            </div>
+
+            <div class="info-item">
+                <h4>✉️ Email</h4>
+                <p>
+                    info@bibd.org
+                </p>
+            </div>
+
+            <div class="info-item">
+                <h4>🕒 Jam Operasional</h4>
+                <p>
+                    Senin - Jumat
+                    <br>
+                    08:00 - 17:00 WIB
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<a href="https://wa.me/6283185792390?text=Salam,%20saya%20ingin%20bertanya%20tentang%20BIBD"
+   class="wa-float"
+   target="_blank">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+         alt="WhatsApp">
+
+</a>
+
+
+<footer>
+    © 2026 BIBD - All Rights Reserved
+</footer>
+</body>
+</html>
